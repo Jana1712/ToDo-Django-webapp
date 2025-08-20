@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <title>{{title}}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+  <style>
+    body {
+      background-color: #0a0a0a;
+      color: #0f0;
+      font-family: 'Courier New', monospace;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(0, 255, 0, 0.02) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(0, 255, 0, 0.02) 0%, transparent 20%);
+      overflow-x: hidden;
+    }
+    
+    /* Terminal-like scanline effect */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        linear-gradient(rgba(0, 255, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 0, 0.03) 1px, transparent 1px);
+      background-size: 2px 2px;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    
+    /* Flashing cursor animation */
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    
+    .cursor {
+      animation: blink 1s infinite;
+    }
+    
+    .card {
+      background-color: rgba(10, 20, 10, 0.8);
+      border: 1px solid #0f0;
+      border-radius: 0;
+      margin-bottom: 20px;
+      padding: 15px;
+      box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.1), transparent);
+      transition: 0.5s;
+    }
+    
+    .card:hover {
+      box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+      transform: translateY(-2px);
+    }
+    
+    .card:hover::before {
+      left: 100%;
+    }
+    
+    .submit_form {
+      background-color: rgba(10, 20, 10, 0.8);
+      border: 1px solid #0f0;
+      border-radius: 0;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+    }
+    
+    h1 {
+      color: #0f0;
+      text-shadow: 0 0 10px rgba(0, 255, 0, 0.7);
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+    
+    hr {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #0f0, transparent);
+    }
+    
+    .btn-primary {
+      background-color: transparent;
+      border: 1px solid #0f0;
+      color: #0f0;
+      border-radius: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      background-color: rgba(0, 255, 0, 0.2);
+      box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+    }
+    
+    .btn-default {
+      background-color: transparent;
+      border: 1px solid #0f0;
+      color: #0f0;
+      border-radius: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-default:hover {
+      background-color: rgba(0, 255, 0, 0.2);
+      box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+    }
+    
+    .alert-info {
+      background-color: rgba(10, 30, 10, 0.9);
+      border: 1px solid #0f0;
+      color: #0f0;
+      border-radius: 0;
+      box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+    }
+    
+    input, textarea, select {
+      background-color: rgba(10, 20, 10, 0.8) !important;
+      border: 1px solid #0f0 !important;
+      color: #0f0 !important;
+      border-radius: 0 !important;
+    }
+    
+    input:focus, textarea:focus {
+      box-shadow: 0 0 10px rgba(0, 255, 0, 0.5) !important;
+      outline: none !important;
+    }
+    
+    /* Binary code animation in background */
+    .binary-code {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.1;
+      overflow: hidden;
+    }
+    
+    .binary-digit {
+      position: absolute;
+      color: #0f0;
+      font-size: 14px;
+      animation: fall linear infinite;
+    }
+    
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+    
+    /* Glitch effect on hover */
+    .glitch {
+      position: relative;
+    }
+    
+    .glitch:hover {
+      text-shadow: 2px 0 #0f0, -2px 0 #f00;
+      animation: glitch 0.5s linear infinite;
+    }
+    
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      20% { transform: translate(-2px, 2px); }
+      40% { transform: translate(-2px, -2px); }
+      60% { transform: translate(2px, 2px); }
+      80% { transform: translate(2px, -2px); }
+      100% { transform: translate(0); }
+    }
+  </style>
+</head>
+
+<body class="container-fluid">
+  <!-- Binary code animation -->
+  <div class="binary-code" id="binaryCode"></div>
+
+  {% if messages %}
+  {% for message in messages %}
+  <div class="alert alert-info">
+    <strong>{{message}}</strong>
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  <center class="row">
+    <h1 class="glitch">>_ TODO TERMINAL<span class="cursor">_</span></h1>
+    <hr />
+  </center>
+
+  <div class="row">
+    <div class="col-md-8">
+      {% for i in list %}
+      <div class="card">
+        <center><b>> {{i.title}}</b></center>
+        <hr/>
+        <span class="glyphicon glyphicon-time"></span> {{i.date}}
+        <hr/>
+        {{i.details}}
+        <br />
+        <br />
+        <form action="/del/{{i.id}}" method="POST" style="padding-right: 4%; padding-bottom: 3%;">
+          {% csrf_token %}
+          <button value="remove" type="submit" class="btn btn-primary" style="float: right;">
+            <span class="glyphicon glyphicon-trash"></span> &nbsp; DELETE
+          </button>
+        </form>
+      </div>
+      {% endfor%}
+    </div>
+    
+    <div class="col-md-1"></div>
+    
+    <div class="col-md-3">
+      <div class="submit_form">
+        <form method="POST">
+          {% csrf_token %}
+          {{forms}}
+          <center>
+            <input type="submit" class="btn btn-default" value="EXECUTE" />
+          </center>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Create falling binary code animation
+    function createBinary() {
+      const binaryCode = document.getElementById('binaryCode');
+      const digits = '01';
+      const digitCount = 100;
+      
+      for (let i = 0; i < digitCount; i++) {
+        const digit = document.createElement('div');
+        digit.className = 'binary-digit';
+        digit.textContent = digits[Math.floor(Math.random() * digits.length)];
+        digit.style.left = Math.random() * 100 + 'vw';
+        digit.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        digit.style.animationDelay = (Math.random() * 5) + 's';
+        binaryCode.appendChild(digit);
+      }
+    }
+    
+    // Typewriter effect for title
+    function typeWriter() {
+      const title = document.querySelector('h1');
+      const text = ">_ TODO TERMINAL";
+      let i = 0;
+      
+      function type() {
+        if (i < text.length) {
+          title.innerHTML = text.substring(0, i+1) + '<span class="cursor">_</span>';
+          i++;
+          setTimeout(type, Math.random() * 200 + 50);
+        } else {
+          title.innerHTML = text + '<span class="cursor">_</span>';
+        }
+      }
+      
+      type();
+    }
+    
+    $(document).ready(function() {
+      createBinary();
+      typeWriter();
+      
+      // Add terminal-like sound effects
+      $('button, input[type="submit"]').hover(
+        function() {
+          // Play hover sound
+          const hoverSound = new Audio('data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU...');
+          hoverSound.volume = 0.2;
+          hoverSound.play();
+        },
+        function() {}
+      );
+      
+      $('button, input[type="submit"]').click(function() {
+        // Play click sound
+        const clickSound = new Audio('data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU...');
+        clickSound.volume = 0.3;
+        clickSound.play();
+      });
+    });
+  </script>
+</body>
+</html>
